@@ -1,5 +1,7 @@
 # Ginger Bros Homelab
 
+> **Credentials live in the Obsidian vault** (`Brain/Credentials.md` → "Homelab"). This file documents the stack, not the secrets.
+
 Complete self-hosted infrastructure running on Intel N100 (4 cores, 10GB RAM, 238GB NVMe + 477GB HDD).
 
 ## Architecture
@@ -19,9 +21,9 @@ Internet → Cloudflare (TLS termination) → cloudflared tunnel → Caddy (port
 | Service | URL | Description | Credentials |
 |---------|-----|-------------|-------------|
 | Reiverr | https://watch.gingerbrosshop.com | Movie/TV discovery & streaming | First login creates admin |
-| Jackett | https://indexer.gingerbrosshop.com | Torrent indexer aggregation | API key: `usk4hge3c7wlpc9ned95qwgv4ydw5iw3` |
-| qBittorrent | https://qbittorrent.gingerbrosshop.com | Download client | admin / adminadmin |
-| Calibre-Web | https://books.gingerbrosshop.com | Book library & management | admin / admin123 |
+| Jackett | https://indexer.gingerbrosshop.com | Torrent indexer aggregation | API key: see vault (`Credentials.md` → Homelab) |
+| qBittorrent | https://qbittorrent.gingerbrosshop.com | Download client | admin / see vault |
+| Calibre-Web | https://books.gingerbrosshop.com | Book library & management | admin / see vault |
 
 ### Infrastructure
 | Service | URL | Description | Auth |
@@ -54,14 +56,14 @@ Internet → Cloudflare (TLS termination) → cloudflared tunnel → Caddy (port
 3. Go to Settings → Media Sources
 4. Add "torrent" plugin:
    - Jackett URL: `http://indexer.gingerbrosshop.com`
-   - API Key: `usk4hge3c7wlpc9ned95qwgv4ydw5iw3`
+   - API Key: see vault (`Credentials.md` → Homelab)
 5. Visit https://indexer.gingerbrosshop.com → Add Indexers
 6. Select: 1337x, YTS, EZTV, ThePirateBay, TorrentGalaxy
 7. Back to Reiverr → search → click "Watch" or "Download"
 
 ### Books (Calibre-Web)
 1. Visit https://books.gingerbrosshop.com
-2. Login: admin / admin123
+2. Login: admin / see vault
 3. Upload books or configure OPDS for syncing
 
 ## Credentials
@@ -71,9 +73,9 @@ All credentials stored in `~/authentik-user-credentials.txt` (chmod 600).
 | Service | Username | Password/Key |
 |---------|----------|--------------|
 | Reiverr | (first login) | Set on first login |
-| Jackett | (none) | API: usk4hge3c7wlpc9ned95qwgv4ydw5iw3 |
-| qBittorrent | admin | adminadmin |
-| Calibre-Web | admin | admin123 |
+| Jackett | (none) | API: see vault |
+| qBittorrent | admin | see vault |
+| Calibre-Web | admin | see vault |
 | Authentik | gingerbros.brew@gmail.com | (in credentials file) |
 | Nextcloud | Authentik SSO | - |
 | Immich | Authentik SSO | - |
